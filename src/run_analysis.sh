@@ -3,6 +3,8 @@
 # MOEAD
 # COMOLSD
 # NSGA2
+# BRKGA-NSGA2
+# BRKGA-MOEAD
 
 ##### NÃO ESQUECER DE CONFIGURAR OS PARAMETROS DO bound, normalize, HV, filter
 ## Primeiro objetivo é o custo (min), e o segundo objetivo é a potência (max)
@@ -42,6 +44,8 @@ fi
 mkdir -p "$ROOT_DIR"/pareto_union/MOEAD
 mkdir -p "$ROOT_DIR"/pareto_union/COMOLSD
 mkdir -p "$ROOT_DIR"/pareto_union/NSGA2
+mkdir -p "$ROOT_DIR"/pareto_union/BRKGA-NSGA2
+mkdir -p "$ROOT_DIR"/pareto_union/BRKGA-MOEAD
 mkdir -p "$ROOT_DIR"/logs
 mkdir -p "$ROOT_DIR"/analysis
 
@@ -61,15 +65,21 @@ do
     cat "$ROOT_DIR"/algorithm_results/MOEAD/"$p"/"$i"/"$p"_moead_1000000.txt >> "$ROOT_DIR"/pareto_union/MOEAD/"$p"_union_pareto_file.out
     cat "$ROOT_DIR"/algorithm_results/COMOLSD/"$p"/"$i"/"$p"_comolsd_1000000.txt >> "$ROOT_DIR"/pareto_union/COMOLSD/"$p"_union_pareto_file.out
     cat "$ROOT_DIR"/algorithm_results/NSGA2/"$p"/"$i"/"$p"_nsga2_1000000.txt >> "$ROOT_DIR"/pareto_union/NSGA2/"$p"_union_pareto_file.out
+    cat "$ROOT_DIR"/algorithm_results/BRKGA-NSGA2/"$p"/"$i"/"$p"_brkga_1000000.txt >> "$ROOT_DIR"/pareto_union/BRKGA-NSGA2/"$p"_union_pareto_file.out
+    cat "$ROOT_DIR"/algorithm_results/BRKGA-MOEAD/"$p"/"$i"/"$p"_brkga_1000000.txt >> "$ROOT_DIR"/pareto_union/BRKGA-MOEAD/"$p"_union_pareto_file.out
     echo "" >> "$ROOT_DIR"/pareto_union/MOEAD/"$p"_union_pareto_file.out
     echo "" >> "$ROOT_DIR"/pareto_union/COMOLSD/"$p"_union_pareto_file.out
     echo "" >> "$ROOT_DIR"/pareto_union/NSGA2/"$p"_union_pareto_file.out
+    echo "" >> "$ROOT_DIR"/pareto_union/BRKGA-NSGA2/"$p"_union_pareto_file.out
+    echo "" >> "$ROOT_DIR"/pareto_union/BRKGA-MOEAD/"$p"_union_pareto_file.out
   done
 
   # Cria inputBound.in juntando os três arquivos de união
   cat "$ROOT_DIR"/pareto_union/MOEAD/"$p"_union_pareto_file.out \
       "$ROOT_DIR"/pareto_union/COMOLSD/"$p"_union_pareto_file.out \
       "$ROOT_DIR"/pareto_union/NSGA2/"$p"_union_pareto_file.out \
+      "$ROOT_DIR"/pareto_union/BRKGA-NSGA2/"$p"_union_pareto_file.out \
+      "$ROOT_DIR"/pareto_union/BRKGA-MOEAD/"$p"_union_pareto_file.out \
       > "$ROOT_DIR"/analysis/"$p"/utils/inputBound.in
 
   # Bound
@@ -83,10 +93,12 @@ do
   "$ROOT_DIR"/src/bin/normalize "$ROOT_DIR"/src/utils/normalize/normalize_param.txt "$ROOT_DIR"/analysis/"$p"/utils/bound.out "$ROOT_DIR"/pareto_union/MOEAD/"$p"_union_pareto_file.out "$ROOT_DIR"/analysis/"$p"/utils/moead_normalizado.out
   "$ROOT_DIR"/src/bin/normalize "$ROOT_DIR"/src/utils/normalize/normalize_param.txt "$ROOT_DIR"/analysis/"$p"/utils/bound.out "$ROOT_DIR"/pareto_union/COMOLSD/"$p"_union_pareto_file.out "$ROOT_DIR"/analysis/"$p"/utils/comolsd_normalizado.out
   "$ROOT_DIR"/src/bin/normalize "$ROOT_DIR"/src/utils/normalize/normalize_param.txt "$ROOT_DIR"/analysis/"$p"/utils/bound.out "$ROOT_DIR"/pareto_union/NSGA2/"$p"_union_pareto_file.out "$ROOT_DIR"/analysis/"$p"/utils/nsga2_normalizado.out
+  "$ROOT_DIR"/src/bin/normalize "$ROOT_DIR"/src/utils/normalize/normalize_param.txt "$ROOT_DIR"/analysis/"$p"/utils/bound.out "$ROOT_DIR"/pareto_union/BRKGA-NSGA2/"$p"_union_pareto_file.out "$ROOT_DIR"/analysis/"$p"/utils/brkga_nsga2_normalizado.out
+  "$ROOT_DIR"/src/bin/normalize "$ROOT_DIR"/src/utils/normalize/normalize_param.txt "$ROOT_DIR"/analysis/"$p"/utils/bound.out "$ROOT_DIR"/pareto_union/BRKGA-MOEAD/"$p"_union_pareto_file.out "$ROOT_DIR"/analysis/"$p"/utils/brkga_moead_normalizado.out
 
   # Filter
   echo "- [RUNNING] filter for instance $p"
-  cat "$ROOT_DIR"/analysis/"$p"/utils/moead_normalizado.out "$ROOT_DIR"/analysis/"$p"/utils/comolsd_normalizado.out "$ROOT_DIR"/analysis/"$p"/utils/nsga2_normalizado.out >> "$ROOT_DIR"/analysis/"$p"/utils/inputFilter.in
+  cat "$ROOT_DIR"/analysis/"$p"/utils/moead_normalizado.out "$ROOT_DIR"/analysis/"$p"/utils/comolsd_normalizado.out "$ROOT_DIR"/analysis/"$p"/utils/nsga2_normalizado.out "$ROOT_DIR"/analysis/"$p"/utils/brkga_nsga2_normalizado.out "$ROOT_DIR"/analysis/"$p"/utils/brkga_moead_normalizado.out  >> "$ROOT_DIR"/analysis/"$p"/utils/inputFilter.in
   "$ROOT_DIR"/src/bin/filter "$ROOT_DIR"/src/utils/filter/filter_param.txt "$ROOT_DIR"/analysis/"$p"/utils/inputFilter.in "$ROOT_DIR"/analysis/"$p"/reference_set.out
 
   # Hypervolume
@@ -94,10 +106,14 @@ do
   "$ROOT_DIR"/src/bin/hyp_ind "$ROOT_DIR"/src/indicators/hypervolume/hyp_ind_param_NORM.txt "$ROOT_DIR"/analysis/"$p"/utils/moead_normalizado.out "$ROOT_DIR"/analysis/"$p"/reference_set.out "$ROOT_DIR"/analysis/"$p"/hypervolume/HV_moead.out
   "$ROOT_DIR"/src/bin/hyp_ind "$ROOT_DIR"/src/indicators/hypervolume/hyp_ind_param_NORM.txt "$ROOT_DIR"/analysis/"$p"/utils/comolsd_normalizado.out "$ROOT_DIR"/analysis/"$p"/reference_set.out "$ROOT_DIR"/analysis/"$p"/hypervolume/HV_comolsd.out
   "$ROOT_DIR"/src/bin/hyp_ind "$ROOT_DIR"/src/indicators/hypervolume/hyp_ind_param_NORM.txt "$ROOT_DIR"/analysis/"$p"/utils/nsga2_normalizado.out "$ROOT_DIR"/analysis/"$p"/reference_set.out "$ROOT_DIR"/analysis/"$p"/hypervolume/HV_nsga2.out
+  "$ROOT_DIR"/src/bin/hyp_ind "$ROOT_DIR"/src/indicators/hypervolume/hyp_ind_param_NORM.txt "$ROOT_DIR"/analysis/"$p"/utils/brkga_nsga2_normalizado.out "$ROOT_DIR"/analysis/"$p"/reference_set.out "$ROOT_DIR"/analysis/"$p"/hypervolume/HV_brkga_nsga2.out
+  "$ROOT_DIR"/src/bin/hyp_ind "$ROOT_DIR"/src/indicators/hypervolume/hyp_ind_param_NORM.txt "$ROOT_DIR"/analysis/"$p"/utils/brkga_moead_normalizado.out "$ROOT_DIR"/analysis/"$p"/reference_set.out "$ROOT_DIR"/analysis/"$p"/hypervolume/HV_brkga_moead.out
 
   echo "" >> "$ROOT_DIR"/analysis/"$p"/hypervolume/HV_moead.out
   echo "" >> "$ROOT_DIR"/analysis/"$p"/hypervolume/HV_comolsd.out
   echo "" >> "$ROOT_DIR"/analysis/"$p"/hypervolume/HV_nsga2.out
+  echo "" >> "$ROOT_DIR"/analysis/"$p"/hypervolume/HV_brkga_nsga2.out
+  echo "" >> "$ROOT_DIR"/analysis/"$p"/hypervolume/HV_brkga_moead.out
 
   # Epsilon
   echo "- [RUNNING] eps_ind for instance $p"
@@ -114,6 +130,8 @@ do
   "$PYTHON_CMD" "$ROOT_DIR"/src/indicators/igd/igd.py "$ROOT_DIR"/analysis/"$p"/utils/moead_normalizado.out "$ROOT_DIR"/analysis/"$p"/reference_set.out "$ROOT_DIR"/analysis/"$p"/igd/IGD_moead.out
   "$PYTHON_CMD" "$ROOT_DIR"/src/indicators/igd/igd.py "$ROOT_DIR"/analysis/"$p"/utils/comolsd_normalizado.out "$ROOT_DIR"/analysis/"$p"/reference_set.out "$ROOT_DIR"/analysis/"$p"/igd/IGD_comolsd.out
   "$PYTHON_CMD" "$ROOT_DIR"/src/indicators/igd/igd.py "$ROOT_DIR"/analysis/"$p"/utils/nsga2_normalizado.out "$ROOT_DIR"/analysis/"$p"/reference_set.out "$ROOT_DIR"/analysis/"$p"/igd/IGD_nsga2.out
+  "$PYTHON_CMD" "$ROOT_DIR"/src/indicators/igd/igd.py "$ROOT_DIR"/analysis/"$p"/utils/brkga_nsga2_normalizado.out "$ROOT_DIR"/analysis/"$p"/reference_set.out "$ROOT_DIR"/analysis/"$p"/igd/IGD_brkga_nsga2.out
+  "$PYTHON_CMD" "$ROOT_DIR"/src/indicators/igd/igd.py "$ROOT_DIR"/analysis/"$p"/utils/brkga_moead_normalizado.out "$ROOT_DIR"/analysis/"$p"/reference_set.out "$ROOT_DIR"/analysis/"$p"/igd/IGD_brkga_moead.out
 
   # Kruskal-Wallis
   echo "- [RUNNING] kruskal-wallis for instance $p"

@@ -1,0 +1,22 @@
+============================== LOG ==============================
+Instance: 505
+Run: 1
+Metaheuristic: BRKGA-NSGA2
+Execution started at: Wed Nov 19 12:21:11 AM -03 2025
+5
+
+Number of subproblems: 100
+Number of neighbors: 10
+Number of fixed turbines: 3
+Number of mobile turbines: 25
+Wind: 4.000000000000
+Angle: 30.000000000000
+
+Run time:
+./smaller_scripts/brkga.sh: line 33: 99573 Killed                  ./exe/brkga "$instance" "$path" "$angle" "$wind"
+
+real	5m51,864s
+user	4m33,292s
+sys	0m19,626s
+Execution ended at: Wed Nov 19 12:27:03 AM -03 2025
+=================================================================

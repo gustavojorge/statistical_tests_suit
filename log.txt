@@ -1,0 +1,77 @@
+[BUILDING FILES]
+--> Compiling bound
+--> Compiling normalize
+--> Compiling filter
+--> Compiling eps_ind
+--> Compiling hyp_ind
+--> Compiling dcdflib
+g++  -Wall -pedantic -O2 -c utils/dcdflib/dcdflib.cc -o utils/dcdflib/dcdflib.o >/dev/null 2>&1
+--> Compiling mann-whit
+--> Compiling kruskal-wallis
+--> Compiling wilcoxon-sign
+Compilation complete.
+ 
+[Empty instance file. Processing all instances].
+--- [Processing instance: 501]
+- [RUNNING] bound for instance 501
+- [RUNNING] normalize for instance 501
+- [RUNNING] filter for instance 501
+- [RUNNING] hyp_ind for instance 501
+- [RUNNING] eps_ind for instance 501
+- [RUNNING] igd.py for instance 501
+- [RUNNING] kruskal-wallis for instance 501
+--- [Processing instance: 502]
+- [RUNNING] bound for instance 502
+- [RUNNING] normalize for instance 502
+- [RUNNING] filter for instance 502
+- [RUNNING] hyp_ind for instance 502
+- [RUNNING] eps_ind for instance 502
+- [RUNNING] igd.py for instance 502
+- [RUNNING] kruskal-wallis for instance 502
+--- [Processing instance: 503]
+- [RUNNING] bound for instance 503
+- [RUNNING] normalize for instance 503
+- [RUNNING] filter for instance 503
+- [RUNNING] hyp_ind for instance 503
+- [RUNNING] eps_ind for instance 503
+- [RUNNING] igd.py for instance 503
+- [RUNNING] kruskal-wallis for instance 503
+--- [Processing instance: 504]
+- [RUNNING] bound for instance 504
+- [RUNNING] normalize for instance 504
+- [RUNNING] filter for instance 504
+- [RUNNING] hyp_ind for instance 504
+- [RUNNING] eps_ind for instance 504
+- [RUNNING] igd.py for instance 504
+- [RUNNING] kruskal-wallis for instance 504
+--- [Processing instance: 505]
+cat: '/home/paulo/Projetos/WindFarm Statistical Tests/statistical_tests_suit/algorithm_results/BRKGA-NSGA2/505/1/505_brkga_1000000.txt': No such file or directory
+cat: '/home/paulo/Projetos/WindFarm Statistical Tests/statistical_tests_suit/algorithm_results/BRKGA-NSGA2/505/2/505_brkga_1000000.txt': No such file or directory
+cat: '/home/paulo/Projetos/WindFarm Statistical Tests/statistical_tests_suit/algorithm_results/BRKGA-NSGA2/505/3/505_brkga_1000000.txt': No such file or directory
+cat: '/home/paulo/Projetos/WindFarm Statistical Tests/statistical_tests_suit/algorithm_results/BRKGA-NSGA2/505/4/505_brkga_1000000.txt': No such file or directory
+cat: '/home/paulo/Projetos/WindFarm Statistical Tests/statistical_tests_suit/algorithm_results/BRKGA-NSGA2/505/5/505_brkga_1000000.txt': No such file or directory
+cat: '/home/paulo/Projetos/WindFarm Statistical Tests/statistical_tests_suit/algorithm_results/BRKGA-NSGA2/505/6/505_brkga_1000000.txt': No such file or directory
+cat: '/home/paulo/Projetos/WindFarm Statistical Tests/statistical_tests_suit/algorithm_results/BRKGA-NSGA2/505/7/505_brkga_1000000.txt': No such file or directory
+cat: '/home/paulo/Projetos/WindFarm Statistical Tests/statistical_tests_suit/algorithm_results/BRKGA-NSGA2/505/8/505_brkga_1000000.txt': No such file or directory
+cat: '/home/paulo/Projetos/WindFarm Statistical Tests/statistical_tests_suit/algorithm_results/BRKGA-NSGA2/505/9/505_brkga_1000000.txt': No such file or directory
+cat: '/home/paulo/Projetos/WindFarm Statistical Tests/statistical_tests_suit/algorithm_results/BRKGA-NSGA2/505/10/505_brkga_1000000.txt': No such file or directory
+cat: '/home/paulo/Projetos/WindFarm Statistical Tests/statistical_tests_suit/algorithm_results/BRKGA-NSGA2/505/11/505_brkga_1000000.txt': No such file or directory
+cat: '/home/paulo/Projetos/WindFarm Statistical Tests/statistical_tests_suit/algorithm_results/BRKGA-NSGA2/505/12/505_brkga_1000000.txt': No such file or directory
+cat: '/home/paulo/Projetos/WindFarm Statistical Tests/statistical_tests_suit/algorithm_results/BRKGA-NSGA2/505/13/505_brkga_1000000.txt': No such file or directory
+cat: '/home/paulo/Projetos/WindFarm Statistical Tests/statistical_tests_suit/algorithm_results/BRKGA-NSGA2/505/14/505_brkga_1000000.txt': No such file or directory
+cat: '/home/paulo/Projetos/WindFarm Statistical Tests/statistical_tests_suit/algorithm_results/BRKGA-NSGA2/505/15/505_brkga_1000000.txt': No such file or directory
+cat: '/home/paulo/Projetos/WindFarm Statistical Tests/statistical_tests_suit/algorithm_results/BRKGA-NSGA2/505/16/505_brkga_1000000.txt': No such file or directory
+cat: '/home/paulo/Projetos/WindFarm Statistical Tests/statistical_tests_suit/algorithm_results/BRKGA-NSGA2/505/17/505_brkga_1000000.txt': No such file or directory
+cat: '/home/paulo/Projetos/WindFarm Statistical Tests/statistical_tests_suit/algorithm_results/BRKGA-NSGA2/505/18/505_brkga_1000000.txt': No such file or directory
+cat: '/home/paulo/Projetos/WindFarm Statistical Tests/statistical_tests_suit/algorithm_results/BRKGA-NSGA2/505/19/505_brkga_1000000.txt': No such file or directory
+cat: '/home/paulo/Projetos/WindFarm Statistical Tests/statistical_tests_suit/algorithm_results/BRKGA-NSGA2/505/20/505_brkga_1000000.txt': No such file or directory
+- [RUNNING] bound for instance 505
+- [RUNNING] normalize for instance 505
+- [RUNNING] filter for instance 505
+- [RUNNING] hyp_ind for instance 505
+error in data file 1
+- [RUNNING] eps_ind for instance 505
+- [RUNNING] igd.py for instance 505
+- [RUNNING] kruskal-wallis for instance 505
+ 
+--- List of processed instances saved in /home/paulo/Projetos/WindFarm Statistical Tests/statistical_tests_suit/analysis/processed_instances.txt

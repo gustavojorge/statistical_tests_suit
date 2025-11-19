@@ -1,0 +1,22 @@
+============================== LOG ==============================
+Instance: 501
+Run: 15
+Metaheuristic: BRKGA-NSGA2
+Execution started at: Tue Nov 18 08:37:25 PM -03 2025
+5
+
+Number of subproblems: 100
+Number of neighbors: 10
+Number of fixed turbines: 3
+Number of mobile turbines: 5
+Wind: 6.000000000000
+Angle: 30.000000000000
+
+Run time:
+./smaller_scripts/brkga.sh: line 33: 15027 Segmentation fault      (core dumped) ./exe/brkga "$instance" "$path" "$angle" "$wind"
+
+real	1m34,861s
+user	1m26,433s
+sys	0m3,680s
+Execution ended at: Tue Nov 18 08:39:00 PM -03 2025
+=================================================================
