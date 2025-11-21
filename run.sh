@@ -43,22 +43,18 @@ make >> "$LOG_FILE" 2>&1
 popd > /dev/null
 echo -e "${GREEN}  -> Build completed.${NC}"
 
-# --- Step 2: Run the analysis script ---
-echo -e "${BLUE}[GENERATING METRICS]${NC}"
+# --- Step 2: Run the feature-based analysis script ---
+echo -e "${BLUE}[GENERATING FEATURE-BASED METRICS]${NC}"
 pushd "$SRC_DIR" > /dev/null
-./run_analysis.sh >> "$LOG_FILE" 2>&1
+./run_analysis_by_feature.sh >> "$LOG_FILE" 2>&1
 popd > /dev/null
-echo -e "${GREEN}  -> Generating metrics completed.${NC}"
+echo -e "${GREEN}  -> Feature-based analysis completed with comparative and budget tables for each scenario.${NC}"
 
-# --- Step 3: Generate the comparison table ---
-echo -e "${BLUE}[GENERATING COMPARATIVE TABLE]${NC}"
-"$PYTHON_CMD" "$TABLE_SCRIPT" "$ANALYSIS_DIR" >> "$LOG_FILE" 2>&1
-echo -e "${GREEN}  -> Comparative table generated in $ROOT_DIR/comparative_results.csv${NC}"
-
-# --- Step 4: Clean up temporary files ---
+# --- Step 3: Clean up temporary files ---
 echo -e "${BLUE}[CLEANING TEMPORARY FILES]${NC}"
-rm -f "$PROCESSED_INSTANCES_FILE"
-echo -e "${GREEN}  -> File $PROCESSED_INSTANCES_FILE removed.${NC}"
+rm -f "$ROOT_DIR/Analysis/pareto_based/adaptative_walk/*/analysis/processed_instances.txt"
+rm -f "$ROOT_DIR/Analysis/pareto_based/random_walk/*/analysis/processed_instances.txt"
+echo -e "${GREEN}  -> Temporary files removed.${NC}"
 
 echo "---"
 echo -e "${YELLOW}Process completed successfully. Check 'log.txt' for details.${NC}"
